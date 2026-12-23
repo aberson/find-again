@@ -346,13 +346,13 @@ def test_benign_high_entropy_strings_do_not_over_skip(benign: str) -> None:
 _PATHY_MEMORY_DOC = (
     "# Lessons learned\n\n"
     "See `Alpha4Gate/bots/reference_bot/memory/feedback_grade_reachability` for the grader.\n"
-    "Cross-ref `../../c--Users-abero-dev-Alpha4Gate/memory/"
+    "Cross-ref `../../c--Users-example-dev-Alpha4Gate/memory/"
     "feedback_verify_primary_source_in_writing` for the writing rule.\n"
-    "Also `c--Users-abero-dev/memory/feedback_grade_when_worth_it_capture_pattern_grade`.\n"
+    "Also `c--Users-example-dev/memory/feedback_grade_when_worth_it_capture_pattern_grade`.\n"
     "Bare identifiers (no slash): feedback_optimize_for_llm_over_human_noise, "
     "feedback_win_capture_when_worth_it_established, "
     "reference_themed_svg_readme_diagrams_light_and_dark.\n"
-    "Windows path: C:\\Users\\abero\\dev\\worktree_build-step-fa6-1785291567\\src.\n"
+    "Windows path: C:\\Users\\example\\dev\\worktree_build-step-fa6-1785291567\\src.\n"
     # A DEEPLY-nested mixed-case path whose raw entropy edges ABOVE the 4.6 floor
     # (~4.66): the entropy floor alone does NOT clear it -- only the nested-path
     # guard (>= 3 slash-delimited word segments) does. Regression cover for the fa6
@@ -426,7 +426,7 @@ def test_slash_path_still_indexes_after_slash_skip_removed(tmp_path: Path) -> No
     # is what keeps readable paths searchable.
     slug_doc = (
         "# ref\n\nSee `Alpha4Gate/bots/reference_bot/memory/feedback_grade_reachability` "
-        "and `c--Users-abero-dev/memory/feedback_grade_when_worth_it_capture_pattern`.\n"
+        "and `c--Users-example-dev/memory/feedback_grade_when_worth_it_capture_pattern`.\n"
     )
     assert scan_secret_content(slug_doc) is None
     config = _config(tmp_path)
@@ -441,7 +441,7 @@ def test_slash_path_still_indexes_after_slash_skip_removed(tmp_path: Path) -> No
     [
         "Alpha4Gate/.judge-motion/20260720-220637-dashboard-critical/verdict.md",
         "docs/investigations/skill-eval-setup-redesign/2026-05-24/PROPOSAL.md",
-        "/Users/abero/dev/Alpha4Gate/documentation/archived/soak-2026-04-11-fix",
+        "/Users/example/dev/Alpha4Gate/documentation/archived/soak-2026-04-11-fix",
     ],
 )
 def test_deeply_nested_path_over_entropy_floor_still_indexes(
