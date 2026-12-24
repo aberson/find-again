@@ -269,7 +269,7 @@ def test_decision_frontmatter_keys_and_body_searchable_with_locator() -> None:
         b"title: Markdown is authoritative\n"
         b"status: active\n"
         b"review_date: 2026-10-25\n"
-        b"owner: abero\n"  # unknown-to-pinned key -> tolerated + still searchable
+        b"owner: example-user\n"  # unknown-to-pinned key -> tolerated + still searchable
         b"---\n"
         b"\n"
         b"The decision body explains the rationale.\n"
@@ -290,7 +290,7 @@ def test_decision_frontmatter_keys_and_body_searchable_with_locator() -> None:
     assert "status: active" in doc.body
     assert "review_date: 2026-10-25" in doc.body
     # ...the unknown key is tolerated and still searchable...
-    assert "owner: abero" in doc.body
+    assert "owner: example-user" in doc.body
     # ...and the Markdown body is indexed too.
     assert "explains the rationale" in doc.body
 
